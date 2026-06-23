@@ -100,27 +100,14 @@ export default function Home() {
               <h3>Turf Booking App</h3>
               <p>A mobile-first booking app for sports turfs. Browse open slots, pick a time, and reserve in seconds with live availability.</p>
               <div className="tags"><span className="tag">Mobile App</span><span className="tag">Booking</span><span className="tag">Realtime</span><span className="tag">Payments</span></div>
-              <span className="status"><i />In development</span>
+              <a href="https://turf-app-xi.vercel.app/" target="_blank" rel="noopener noreferrer" className="visit">Visit live site <span className="accent">↗</span></a>
             </div>
             <div className="phone-wrap">
-              <div className="phone">
-                <div className="phone-top">
-                  <div><div className="name">Greenfield Turf</div><div className="sub">Today · 5v5 Football</div></div>
-                  <div className="phone-logo">G</div>
-                </div>
-                <div className="slots-label">Available slots</div>
-                <div className="slots">
-                  <div className="slot">6:00 PM</div>
-                  <div className="slot taken">7:00 PM</div>
-                  <div className="slot sel">8:00 PM</div>
-                  <div className="slot">9:00 PM</div>
-                  <div className="slot taken">10 PM</div>
-                  <div className="slot">11 PM</div>
-                </div>
-                <div className="book">
-                  <div><div className="time">8:00 PM to 9:00 PM</div><div className="price">₹1,200</div></div>
-                  <span className="go">Book now</span>
-                </div>
+              <div className="phone-live">
+                <a href="https://turf-app-xi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Turf Booking App live site" className="phone-screen">
+                  <iframe src="https://turf-app-xi.vercel.app/" title="Turf Booking App live preview" loading="lazy" scrolling="no" tabIndex={-1} />
+                  <span className="overlay"><span className="pill-cta">Open live site <span className="accent">↗</span></span></span>
+                </a>
               </div>
             </div>
           </article>
