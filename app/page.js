@@ -17,6 +17,15 @@ const steps = [
   { no: 'STEP 04', title: 'Launch', desc: 'We ship, test and hand over, and stay on for support as you grow.' },
 ];
 
+const Monogram = ({ size = 30, footer = false }) => (
+  <svg className="mono" width={size} height={size} viewBox="0 0 120 120" aria-hidden="true">
+    <rect className="tile" width="120" height="120" rx="30" style={footer ? { fill: '#1f1f21' } : undefined} />
+    <circle className="mark" cx="51" cy="72" r="24" />
+    <circle className="eye" cx="51" cy="72" r="10" />
+    <rect className="mark" x="67" y="40" width="14" height="56" rx="7" />
+  </svg>
+);
+
 export default function Home() {
   useEffect(() => {
     const nav = document.getElementById('nav');
@@ -26,16 +35,31 @@ export default function Home() {
     return () => window.removeEventListener('scroll', onNav);
   }, []);
 
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('aapivo-theme', next); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('aapivo-theme', { detail: next }));
+  };
+
   return (
     <>
       <Background />
       <div className="wrap">
         <nav id="nav">
-          <a href="#top" className="logo">aapivo<span className="accent">.</span></a>
+          <a href="#top" className="logo" aria-label="aapivo home">
+            <Monogram size={30} />
+            <span>aapivo<span className="accent">.</span></span>
+          </a>
           <div className="navlinks">
             <a href="#services" className="navlink">Services</a>
             <a href="#work" className="navlink">Work</a>
             <a href="tel:+919376403484" className="avail"><span className="dot" />Available</a>
+            <button type="button" className="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme" onClick={toggleTheme}>
+              <svg className="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+              <svg className="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" /></svg>
+            </button>
           </div>
         </nav>
 
@@ -72,7 +96,7 @@ export default function Home() {
         <section id="work" className="sec-pad">
           <div className="sec-head">
             <h2>Selected work</h2>
-            <span style={{ fontSize: 14, color: '#999', fontWeight: 500 }}>01 / 02</span>
+            <span style={{ fontSize: 14, color: 'var(--mute)', fontWeight: 500 }}>01 / 02</span>
           </div>
 
           <article className="proj">
@@ -117,7 +141,7 @@ export default function Home() {
         <section id="process" className="sec-pad" style={{ paddingBottom: 'clamp(40px,8vh,90px)' }}>
           <div className="sec-head">
             <h2>How we work</h2>
-            <span style={{ fontSize: 14, color: '#999', fontWeight: 500 }}>A simple, transparent process</span>
+            <span style={{ fontSize: 14, color: 'var(--mute)', fontWeight: 500 }}>A simple, transparent process</span>
           </div>
           <div className="steps">
             {steps.map((st) => (
@@ -140,7 +164,10 @@ export default function Home() {
               <a href="https://wa.me/919376403484" target="_blank" rel="noopener noreferrer" className="btn foot-wa">WhatsApp us <span className="accent">↗</span></a>
             </div>
             <div className="foot-bottom">
-              <a href="#top" className="logo" style={{ color: '#fff' }}>aapivo<span className="accent">.</span></a>
+              <a href="#top" className="logo" style={{ color: 'var(--footer-text)' }} aria-label="aapivo home">
+                <Monogram size={28} footer />
+                <span>aapivo<span className="accent">.</span></span>
+              </a>
               <div className="foot-copy">© 2026 aapivo · Web &amp; ERP Studio</div>
             </div>
           </div>

@@ -38,7 +38,8 @@ export default function Background() {
       }
       const pg = new THREE.BufferGeometry();
       pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const points = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x111111, size: 0.07, transparent: true, opacity: 0.32 }));
+      const pointsMat = new THREE.PointsMaterial({ color: 0x111111, size: 0.07, transparent: true, opacity: 0.32 });
+      const points = new THREE.Points(pg, pointsMat);
       world.add(points);
 
       const aN = isMobile ? 5 : 10;
@@ -53,9 +54,12 @@ export default function Background() {
       world.add(new THREE.Points(ag, new THREE.PointsMaterial({ color: 0xff5c35, size: 0.14, transparent: true, opacity: 0.8 })));
 
       const shapes = [];
+      const wireMats = [];
       const wireMat = new THREE.LineBasicMaterial({ color: 0x161616, transparent: true, opacity: 0.26 });
       const addWire = (geo, p) => {
-        const line = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wireMat.clone());
+        const m = wireMat.clone();
+        wireMats.push(m);
+        const line = new THREE.LineSegments(new THREE.EdgesGeometry(geo), m);
         line.position.set(p[0], p[1], p[2]);
         world.add(line);
         shapes.push(line);
@@ -70,6 +74,15 @@ export default function Background() {
       world.add(accent);
       shapes.push(accent);
 
+      const applyTheme = (dark) => {
+        pointsMat.color.setHex(dark ? 0xf3f1ec : 0x111111);
+        pointsMat.opacity = dark ? 0.22 : 0.32;
+        wireMats.forEach((m) => { m.color.setHex(dark ? 0xe8e4dc : 0x161616); m.opacity = dark ? 0.12 : 0.26; });
+      };
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark');
+      const onTheme = (e) => applyTheme((e.detail || document.documentElement.getAttribute('data-theme')) === 'dark');
+      window.addEventListener('aapivo-theme', onTheme);
+      cleanup.push(() => window.removeEventListener('aapivo-theme', onTheme));
       const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
       let scrollT = 0, scrollTarget = 0;
 
